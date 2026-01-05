@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏸 UI写経メニュー - Level 1「静のフォーム」
 
-## Getting Started
+## 概要
+「アオのハコ」の大喜のように、毎日25分の朝練で基礎を固めるための写経コード集です。
 
-First, run the development server:
+## 使い方
+
+### 写経の手順
+1. **観察**（1分）：完成形のコードをざっと眺める
+2. **写経**（20分）：コードを見ながら自分で打つ（コピペ禁止！）
+3. **改造**（4分）：色やサイズを少し変えてみる
+
+### 環境準備
+React + Tailwind CSS のプロジェクトで動作します。
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 新規プロジェクト作成（まだない場合）
+npx create-next-app@latest my-syakyo --typescript --tailwind
+cd my-syakyo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📅 5日間メニュー
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Day | ファイル | 学ぶこと |
+|-----|----------|----------|
+| 1 | `day1-button.tsx` | hover, active, disabled の状態変化 |
+| 2 | `day2-card.tsx` | 影、角丸、余白のバランス |
+| 3 | `day3-form-input.tsx` | focus時の挙動、バリデーション表示 |
+| 4 | `day4-navbar.tsx` | 横並び、flexbox、レスポンシブ |
+| 5 | `day5-modal.tsx` | z-index、オーバーレイ、フォーカス管理 |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Day 1: ボタン 🔘
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**学ぶこと**: 状態（hover/active/disabled）による見た目の変化
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**注目ポイント**:
+- `transition-colors duration-200` でなめらかな変化
+- `disabled:opacity-50 disabled:pointer-events-none` で無効化
+- `focus:ring-2 focus:ring-offset-2` でアクセシビリティ
 
-## Deploy on Vercel
+**改造アイデア**:
+- 色を変えてみる（blue, green系）
+- サイズを追加（xs, 2xl）
+- ローディング状態を追加
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Day 2: カード 📇
+
+**学ぶこと**: 余白と影で「まとまり」を作る
+
+**注目ポイント**:
+- `shadow-sm` → `shadow-md` の違いを体感
+- `p-6` の余白バランス
+- `border border-zinc-200` の控えめな境界線
+
+**改造アイデア**:
+- 画像付きカードにする
+- ホバーで色が変わるカードにする
+- 横並びレイアウトのカードにする
+
+---
+
+## Day 3: フォーム入力欄 ✏️
+
+**学ぶこと**: フォーカス時のフィードバック、エラー表示
+
+**注目ポイント**:
+- `focus:ring-2 focus:ring-zinc-400` でフォーカス可視化
+- エラー時は `border-red-500` で即座に視覚フィードバック
+- `placeholder:text-zinc-400` でプレースホルダーを控えめに
+
+**改造アイデア**:
+- パスワード表示/非表示トグル追加
+- 文字数カウンター追加
+- 検索ボックス（アイコン付き）を作る
+
+---
+
+## Day 4: ナビゲーションバー 🧭
+
+**学ぶこと**: flexboxレイアウト、レスポンシブ対応
+
+**注目ポイント**:
+- `flex items-center justify-between` で両端配置
+- `hidden md:flex` でレスポンシブ切り替え
+- アクティブ状態の視覚的区別
+
+**改造アイデア**:
+- ドロップダウンメニュー追加
+- 検索バー追加
+- スクロールで背景色が変わるNavbar
+
+---
+
+## Day 5: モーダル 🪟
+
+**学ぶこと**: レイヤー管理、オーバーレイ、キーボード操作
+
+**注目ポイント**:
+- `fixed inset-0 z-50` で全画面カバー
+- `bg-black/50` で半透明オーバーレイ
+- ESCキーとオーバーレイクリックで閉じる
+
+**改造アイデア**:
+- アニメーション追加（フェードイン）
+- サイドから出てくるDrawerに変更
+- 確認ダイアログのバリエーション追加
+
+---
+
+## 🔥 追加練習（まだやれる！時）
+
+### +25分：見ないで再現
+写経したコードを閉じて、記憶だけで同じものを作ってみる。
+詰まった部分が「まだ身についてない箇所」。
+
+### +50分：探Qメイトに移植
+写経したコンポーネントを自分のプロダクトに組み込む。
+「学び」から「使える技」への変換。
+
+---
+
+## 次のステップ
+
+Level 1を5日間やり終えたら、感想を教えてください：
+- どのDayが楽しかった？
+- どのDayが難しかった？
+- 追加練習は何日できた？
+
+フィードバックをもとに、Level 2「動のフォーム」のメニューを調整します。
