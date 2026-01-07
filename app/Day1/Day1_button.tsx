@@ -54,6 +54,52 @@ function Button({ children, variant = "primary", disabled = false})
     );
 }
 
+// --- サイズバリエーション ---
+function ButtonWithSize({ children, size = "md"})
+{
+  const sizes = {
+    sm : "px-3 py-1.5 text-xs",
+    md : "px-4 py-2 text-sm",
+    lg: "px-6 py-3 text-base",
+  };
+
+  return (
+    <button 
+      className={`
+        inine-flext items-center justify-center
+        font-medium rounded-md
+        bg-zinc-900 text-white
+        hover:bg-zinc-700
+        transition-colors duration-200
+        ${sizes[size]}
+      `}
+    >
+      {children}
+    </button>
+  );
+}
+
+// --- アイコン付きボタン ---
+function ButtonWithIcon({ children, icon})
+{
+  return (
+    <button
+      className="
+        inline-flex items-center gap-2
+        px-4 py-2
+        text-sm font-medium
+        rounded-md
+        bg-blue-500 text-white
+        hover:bg-zinc-700
+        transition-colors duration-200
+      "
+    >
+      <span className="w-4 h-4">{icon}</span>
+      {children}
+    </button>
+  )
+}
+
 export default function Day1ButtonShowcase()
 {
     return (
@@ -71,6 +117,33 @@ export default function Day1ButtonShowcase()
             </div>
           </section>
 
+        <section>
+          <h2 className="text-lg font-semibold mb-4 text-zinc-800">状態</h2>
+          <div className="flex gap-3">
+            <Button variant="primary">通常</Button>
+            <Button variant="primary" disabled>
+              Disabled
+            </Button>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold mb-4 text-zinc-800">サイズ</h2>
+          <div className="flex items-center gap-3">
+            <ButtonWithSize size="sm">Small</ButtonWithSize>
+            <ButtonWithSize size="md">Medium</ButtonWithSize>
+            <ButtonWithSize size="lg">Large</ButtonWithSize>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold mb-4 text-zinc-800">アイコン付き</h2>
+          <div className="flex gap-3">
+            <ButtonWithIcon icon="🔍">Search</ButtonWithIcon>
+            <ButtonWithIcon icon="🚀">Launch</ButtonWithIcon>
+            <ButtonWithIcon icon="💾">Save</ButtonWithIcon> 
+          </div>
+        </section>
         </div>
     );
 }
